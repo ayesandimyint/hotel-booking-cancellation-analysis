@@ -1,0 +1,9 @@
+step,check,issue,action,rows_before,rows_after,rows_removed
+1,Missing values,"company 94%, agent 13.7%, country 0.4%, children 4 rows",drop company (keep has_company flag); agent -> No agent; country -> Unknown; children -> 0,119390,119390,0
+2,Duplicate records,"31,998 exact duplicate rows, no booking ID",kept + flagged is_dup_row (likely multi-room group bookings),119390,119390,0
+3,Invalid observations,Negative ADR,removed,119390,119389,1
+4,Invalid observations,Bookings with 0 guests,removed,119389,119209,180
+5,Invalid observations,Bookings with 0 nights,removed,119209,118564,645
+6,Inconsistent formats,'Undefined' meal / market_segment / distribution_channel,meal Undefined merged into SC; Undefined segment/channel rows removed,118564,118559,5
+7,Inconsistent formats,Arrival date split over 3 columns; status date as text; country code CN,built arrival_date; status date -> datetime; CN -> CHN; text trimmed; meal names added,118559,118559,0
+8,Outliers,"ADR 5,400 EUR (one booking, ~10x next highest)",removed; other IQR outliers kept as genuine,118559,118558,1
